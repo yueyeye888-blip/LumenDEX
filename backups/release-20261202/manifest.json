@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "cipher": "AES-256-GCM",
+  "id": "release-20261202",
+  "nonce": "749c0295b674efece85662cb",
+  "tag": "fc3012085872ab4ec2b77f686918c8b1",
+  "parts": [
+    {
+      "file": "payload.0001",
+      "sha256": "7f1993194f1b9ffe51c0f12e231f6e95bc7c93781265a80642b31ff3cb009e90",
+      "bytes": 118763
+    }
+  ]
+}
