@@ -93,11 +93,15 @@ def main():
         target = args.output.absolute()
         if target.exists():
             parser.error("输出已存在，请指定新路径")
-        with tempfile.NamedTemporaryFile(dir=target.parent, prefix=".lumendex-restore-") as f:
-            count, digest = decrypt_stream(manifest, key, open_part, f)
-            f.flush()
-            os.fsync(f.fileno())
-            os.link(f.name, target)
+        fd, partial = tempfile.mkstemp(dir=target.parent, prefix=".lumendex-restore-")
+        try:
+            with os.fdopen(fd, "wb") as f:
+                count, digest = decrypt_stream(manifest, key, open_part, f)
+                f.flush()
+                os.fsync(f.fileno())
+            os.link(partial, target)
+        finally:
+            os.unlink(partial)
     else:
         count, digest = decrypt_stream(manifest, key, open_part)
     print(f"校验通过，{count} 字节，SHA-256 {digest}")

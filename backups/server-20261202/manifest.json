@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "cipher": "AES-256-GCM",
+  "id": "server-20261202",
+  "nonce": "7791013d07bfa7e00234a4f3",
+  "tag": "b8702ce52c3879d85440e4f21b3d92f5",
+  "parts": [
+    {
+      "file": "payload.0001",
+      "sha256": "82dd3a15369f8caef5e86981e3048764bd8847deba8f099bfa9ad0ace6e5c661",
+      "bytes": 25165824
+    },
+    {
+      "file": "payload.0002",
+      "sha256": "5274b12807ed0ad31ff6f1728e79b49c51b41c907bf23de2ad051111c034e43e",
+      "bytes": 7815674
+    }
+  ]
+}
