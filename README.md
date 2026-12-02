@@ -6,6 +6,7 @@
 | --- | --- |
 | `backups/release-20261202` | 12 月 2 日发布到服务器的应用更新 ZIP。用于恢复该次更新的发布文件。运行时配置和实时数据库需使用服务器快照。 |
 | `backups/server-20261202` | 同日从运行中服务器获取的应用、运行配置、数据库和任务定义快照。 |
+| `backups/prior-releases-20261202` | 服务器上的六个未启用历史版本目录，保留原有目录层级与文件内容。 |
 
 ## 恢复
 
@@ -35,3 +36,12 @@ python3 restore_backup.py backups/server-20261202 --output restored-server.zip
 归档中的清单记录恢复需要的原始路径、任务定义和数据库校验信息。先按清单检查文件，再把运行文件和配置放入恢复环境。在独立目录打开数据库副本，运行 `PRAGMA integrity_check;` 并对照清单核对记录数。确认配置文件和私密资产仅授权运行账户可读。检查任务定义中的运行身份、执行路径和参数，在切换时按恢复环境的身份授权导入。
 
 试恢复期间先隔离定时任务、数据采集和外部推送。正式接管前确认原实例已经按维护计划退出，避免两个实例同时采集和发送通知。此快照用于恢复监控服务；操作系统、网络和域名配置需要由目标环境提供。
+
+## 恢复历史版本目录
+
+```sh
+python3 restore_backup.py backups/prior-releases-20261202 --verify-only
+python3 restore_backup.py backups/prior-releases-20261202 --output restored-prior-releases.zip
+```
+
+将历史归档解压至独立暂存目录，以便查阅过往版本或准备回滚。当前运行服务的状态、配置和数据库位于上表的服务器快照中。

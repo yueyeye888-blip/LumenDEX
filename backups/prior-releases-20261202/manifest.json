@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "cipher": "AES-256-GCM",
+  "id": "prior-releases-20261202",
+  "nonce": "15d89c307a470e68ccca82dc",
+  "tag": "28550e203c68ae7331a0f61ea4252b9c",
+  "parts": [
+    {
+      "file": "payload.0001",
+      "sha256": "e8340a9daf5fc0b20627083ff5ee659d4813ac66db6e7dec4a383ad59243ced4",
+      "bytes": 25165824
+    },
+    {
+      "file": "payload.0002",
+      "sha256": "842c5c6874c8f7e754c6b70927953bbe4a542dd0aa4bb8d6162cc467f6f74dc7",
+      "bytes": 25165824
+    },
+    {
+      "file": "payload.0003",
+      "sha256": "46a459c178d411628dd13f2620391f74c8ebcf628d6d6eab1ae4dc6c5e25fd78",
+      "bytes": 20497622
+    }
+  ]
+}
